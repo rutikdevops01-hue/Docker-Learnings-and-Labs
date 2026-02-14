@@ -1,0 +1,281 @@
+Perfect Rutik 👌🔥
+
+If you're targeting **L1 Cloud / DevOps Support Engineer**, you must know **basic operational + troubleshooting Docker commands**.
+
+Below is a **real-world L1 Docker command list**, grouped properly.
+
+---
+
+# 🐳 🔹 1️⃣ Docker Service Commands (Very Important)
+
+### Check Docker status
+
+```bash
+systemctl status docker
+```
+
+### Start Docker
+
+```bash
+systemctl start docker
+```
+
+### Stop Docker
+
+```bash
+systemctl stop docker
+```
+
+### Restart Docker
+
+```bash
+systemctl restart docker
+```
+
+### Enable Docker on boot
+
+```bash
+systemctl enable docker
+```
+
+---
+
+# 📦 🔹 2️⃣ Image Management Commands
+
+### List images
+
+```bash
+docker images
+```
+
+### Pull image from Docker Hub
+
+```bash
+docker pull nginx
+```
+
+(From **Docker Hub**)
+
+### Remove image
+
+```bash
+docker rmi image_name
+```
+
+### Remove unused images
+
+```bash
+docker image prune
+```
+
+---
+
+# ▶ 🔹 3️⃣ Container Management Commands (MOST IMPORTANT)
+
+### Run container
+
+```bash
+docker run -d -p 80:80 --name web nginx
+```
+
+### List running containers
+
+```bash
+docker ps
+```
+
+### List all containers (including stopped)
+
+```bash
+docker ps -a
+```
+
+### Stop container
+
+```bash
+docker stop container_name
+```
+
+### Start container
+
+```bash
+docker start container_name
+```
+
+### Restart container
+
+```bash
+docker restart container_name
+```
+
+### Remove container
+
+```bash
+docker rm container_name
+```
+
+---
+
+# 🔍 🔹 4️⃣ Troubleshooting Commands (L1 Must Know)
+
+### Check container logs
+
+```bash
+docker logs container_name
+```
+
+### Follow live logs
+
+```bash
+docker logs -f container_name
+```
+
+### Enter running container
+
+```bash
+docker exec -it container_name bash
+```
+
+(or `sh` if Alpine)
+
+### Inspect container details
+
+```bash
+docker inspect container_name
+```
+
+### Check resource usage
+
+```bash
+docker stats
+```
+
+---
+
+# 🌐 🔹 5️⃣ Networking Commands
+
+### List networks
+
+```bash
+docker network ls
+```
+
+### Inspect network
+
+```bash
+docker network inspect network_name
+```
+
+### Check exposed ports
+
+```bash
+docker port container_name
+```
+
+---
+
+# 🧹 🔹 6️⃣ Cleanup Commands
+
+### Remove all stopped containers
+
+```bash
+docker container prune
+```
+
+### Remove unused volumes
+
+```bash
+docker volume prune
+```
+
+### Remove everything unused
+
+```bash
+docker system prune
+```
+
+---
+
+# 🔨 🔹 7️⃣ Build & Image Creation
+
+### Build image
+
+```bash
+docker build -t app_name .
+```
+
+### Tag image
+
+```bash
+docker tag image_name username/image_name
+```
+
+### Push image
+
+```bash
+docker push username/image_name
+```
+
+---
+
+# 📊 🔹 8️⃣ Quick Debug Checklist (L1 Workflow)
+
+When ticket comes:
+
+1. Check docker service
+2. Check container running
+3. Check logs
+4. Check port mapping
+5. Check server firewall
+6. Check disk space
+7. Restart container if needed
+
+---
+
+# 🧠 Real L1 Scenario Example
+
+Ticket:
+
+> Application not accessible.
+
+L1 steps:
+
+```bash
+docker ps
+docker logs app_container
+ss -tulnp | grep 80
+systemctl status docker
+df -h
+```
+
+If unresolved → escalate to L2.
+
+---
+
+# 🎯 For Interview
+
+If asked:
+
+**What Docker commands do you use daily as L1?**
+
+Answer:
+
+* docker ps
+* docker logs
+* docker restart
+* docker exec
+* docker inspect
+* docker stats
+* docker images
+* docker system prune
+
+---
+
+If you want next:
+
+* 🔥 L2 Docker commands list
+* 🚨 20 real Docker support scenarios
+* 🧩 Docker + Kubernetes comparison for interview
+* 📄 L1 interview Q&A
+
+Tell me which level you're preparing for 🚀
