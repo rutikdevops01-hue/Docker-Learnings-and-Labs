@@ -1,0 +1,169 @@
+🚀 Node.js + Docker + EC2 Deployment Workflow
+1️⃣ Project Overview
+
+This project demonstrates end-to-end deployment of a Node.js application using Docker containers on an Amazon EC2 instance.
+
+Tech Stack
+
+Runtime: Node.js
+
+Containerization: Docker
+
+Cloud Platform: Amazon Web Services
+
+Compute Service: Amazon EC2
+
+Operating System: Linux (Ubuntu)
+
+2️⃣ Architecture Overview
+User (Browser)
+      ↓
+Internet
+      ↓
+EC2 Public IP
+      ↓
+Security Group (Port 3000 Open)
+      ↓
+Docker Host
+      ↓
+Docker Container (Node App)
+      ↓
+Application Response
+
+3️⃣ Phase-by-Phase Workflow
+🧱 Phase 1 – Application Development
+Steps
+
+Create project directory
+
+Write app.js (Node.js server)
+
+Install dependencies
+
+Run locally (optional testing)
+
+Outcome
+
+Node.js app runs on port 3000
+
+Application works independently of Docker
+
+🐳 Phase 2 – Containerization
+Create Dockerfile
+
+The Dockerfile defines how the Docker image should be built.
+
+Key Components
+
+Base Image → node:18
+
+Working Directory
+
+Copy application files
+
+Install dependencies
+
+Expose port 3000
+
+Start command
+
+Purpose
+
+Dockerfile acts as a blueprint to create a Docker image.
+
+🔨 Phase 3 – Build Docker Image
+Command
+docker build -t simple-node-app .
+
+Internal Workflow
+Dockerfile
+   ↓
+Pull base image (node:18)
+   ↓
+Create layers
+   ↓
+Generate final Docker Image
+
+Result
+
+Docker image successfully created and stored locally.
+
+▶ Phase 4 – Run Docker Container
+Command
+docker run -d -p 3000:3000 --name myapp simple-node-app
+
+What Happens
+Docker Image
+   ↓
+Container Created
+   ↓
+Port Mapping (Host 3000 → Container 3000)
+   ↓
+Node Application Starts
+
+
+Now your app is running inside a container.
+
+☁ Phase 5 – Deployment on EC2
+
+Application is deployed on an EC2 instance.
+
+Networking Flow
+Browser
+   ↓
+Internet
+   ↓
+EC2 Public IP
+   ↓
+Security Group (Inbound Rule: Port 3000 Allowed)
+   ↓
+Host Port 3000
+   ↓
+Container Port 3000
+   ↓
+Node Application
+
+Important Configuration
+
+EC2 Security Group must allow:
+
+Port 3000 (TCP)
+
+Source: 0.0.0.0/0 (for public access)
+
+🧪 Phase 6 – Testing
+Inside EC2
+curl localhost:3000
+
+From Browser
+http://<EC2-Public-IP>:3000
+
+
+If the application loads → Deployment Successful ✅
+
+4️⃣ Complete Workflow Summary (Interview Version)
+
+You can explain it like this:
+
+“I developed a Node.js application, containerized it using Docker, built an image, deployed it on an Amazon EC2 instance, configured security groups to expose the required port, and accessed it via the instance’s public IP.”
+
+One-Line Flow
+Code → Dockerfile → Build Image → Run Container →
+Expose Port → Configure Security Group → Access via Public IP
+
+5️⃣ Visual End-to-End Flow
+Developer
+   ↓
+Node.js Application
+   ↓
+Dockerfile
+   ↓
+Docker Image
+   ↓
+Docker Container
+   ↓
+EC2 Instance
+   ↓
+Internet
+   ↓
+End Users
