@@ -1,0 +1,126 @@
+DOCKER + NODE.JS APPLICATION DEPLOYMENT DOCUMENTATION
+
+Project Title: Running a Simple Node.js Application Using Docker on AWS
+EC2
+
+  ------------------------------------------------------------
+  1. OBJECTIVE
+  ------------------------------------------------------------
+  The objective of this project was to:
+
+  - Create a simple Node.js web server - Containerize the
+  application using Docker - Build a Docker image - Run the
+  container on an AWS EC2 Linux server - Access the
+  application through the public IP address
+  ------------------------------------------------------------
+
+2. ENVIRONMENT DETAILS
+
+-   Cloud Provider: AWS
+-   Service Used: EC2 (Elastic Compute Cloud)
+-   OS: Amazon Linux
+-   Docker Version: 25.0.14
+-   Node Base Image: node:18
+
+  -------------------------
+  3. APPLICATION CREATION
+  -------------------------
+
+Step 1: Created Project Directory
+
+Command: mkdir simple-docker-app cd simple-docker-app
+
+Step 2: Created Node.js Application File (app.js)
+
+Code Explanation:
+
+const http = require(‘http’); - Imports Node.js built-in HTTP module.
+
+const server = http.createServer((req, res) => { res.end(“Hello Rutik!
+Docker is working 🚀”); }); - Creates a web server that responds to all
+requests with a message.
+
+server.listen(3000, () => { console.log(“Server running on port 3000”);
+}); - Starts the server on port 3000.
+
+  ------------------------
+  4. DOCKERFILE CREATION
+  ------------------------
+
+Created a Dockerfile with the following content:
+
+FROM node:18 - Uses official Node.js base image.
+
+WORKDIR /app - Sets working directory inside container.
+
+COPY app.js . - Copies application file into container.
+
+EXPOSE 3000 - Documents that container listens on port 3000.
+
+CMD [“node”, “app.js”] - Starts the application when container runs.
+
+  ------------------------------
+  5. BUILDING THE DOCKER IMAGE
+  ------------------------------
+
+Command: docker build -t simple-node-app .
+
+Explanation: - docker build → builds image from Dockerfile - -t
+simple-node-app → assigns image name - . → current directory as build
+context
+
+Result: Image created successfully.
+
+Verified using: docker images
+
+  --------------------------
+  6. RUNNING THE CONTAINER
+  --------------------------
+
+Command: docker run -d -p 3000:3000 –name myapp simple-node-app
+
+Explanation: - -d → detached mode - -p 3000:3000 → maps host port 3000
+to container port 3000 - –name myapp → container name - simple-node-app
+→ image used
+
+Verified using: docker ps
+
+  ----------------------------
+  7. TESTING THE APPLICATION
+  ----------------------------
+
+Tested inside EC2: curl localhost:3000
+
+Output: Hello Rutik! Docker is working 🚀
+
+This confirmed that: - Container is running - Port mapping is correct -
+Application is responding
+
+  ---------------------------
+  8. ACCESSING FROM BROWSER
+  ---------------------------
+
+Used: http://:3000
+
+Important: Security Group inbound rule must allow TCP port 3000.
+
+  -----------------
+  9. NETWORK FLOW
+  -----------------
+
+Browser → Internet → EC2 Public IP → Security Group → Docker Host Port
+3000 → Container Port 3000 → Node App
+
+  -------------------
+  10. KEY LEARNINGS
+  -------------------
+
+-   Understanding Docker image creation
+-   Container lifecycle management
+-   Port mapping concept
+-   AWS EC2 networking and security groups
+-   Debugging using docker logs and curl
+
+  ----------------------------------------
+  PROJECT STATUS: SUCCESSFULLY COMPLETED
+  ----------------------------------------
