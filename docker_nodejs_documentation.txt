@@ -1,0 +1,122 @@
+Dockerizing a Node.js Application – Step-by-Step Documentation
+
+Author: Rutik DevOps Date: 2026-02-15
+
+  ---------------------------------------------------------------
+  1. Objective
+  ---------------------------------------------------------------
+  Clone a Node.js application from GitHub, create a Dockerfile,
+  build a Docker image, run a container, troubleshoot errors, and
+  successfully deploy the application using Docker.
+
+  ---------------------------------------------------------------
+
+2. Clone the Repository
+
+Command: git clone https://github.com/heroku/node-js-sample.git
+
+Explanation: - git clone downloads the repository from GitHub. - This
+creates a project directory locally.
+
+Move into the directory: cd node-js-sample
+
+List files: ls -ltr
+
+Key files observed: - index.js - package.json - public/ - Procfile
+
+  ----------------------
+  3. Create Dockerfile
+  ----------------------
+
+Command: touch Dockerfile nano Dockerfile
+
+Dockerfile content:
+
+syntax=docker/dockerfile:1
+
+FROM node:20-alpine WORKDIR /app COPY package*.json ./ RUN npm install
+COPY . . EXPOSE 5000 CMD [“npm”, “start”]
+
+Explanation: FROM node:20-alpine -> Lightweight Node.js base image
+WORKDIR /app -> Sets working directory COPY package*.json -> Copies
+dependency files first (for caching) RUN npm install -> Installs
+dependencies COPY . . -> Copies application source code EXPOSE 5000 ->
+App runs on port 5000 inside container CMD [“npm”, “start”] -> Runs
+start script defined in package.json
+
+  -----------------------
+  4. Build Docker Image
+  -----------------------
+
+Command: docker build -t demo-app:v1 .
+
+Explanation: docker build -> Builds image from Dockerfile -t -> Tags the
+image demo-app:v1 -> Image name and version . -> Current directory as
+build context
+
+Verify image: docker images
+
+  -------------------------
+  5. Run Docker Container
+  -------------------------
+
+Command: docker run -d -p 3000:5000 –name node-container demo-app:v1
+
+Explanation: -d -> Run container in background -p 3000:5000 -> Map host
+port 3000 to container port 5000 –name -> Assign container name
+demo-app:v1 -> Image used to create container
+
+Verify container: docker ps
+
+Expected Output: 0.0.0.0:3000->5000/tcp
+
+  --------------------------------------
+  6. Troubleshooting Issue Encountered
+  --------------------------------------
+
+Initial Error: Error: Cannot find module ‘/app/server.js’
+
+Root Cause: Dockerfile was using: CMD [“node”, “server.js”]
+
+But project contains: index.js
+
+Fix: Updated Dockerfile to: CMD [“npm”, “start”]
+
+Rebuilt image: docker build -t demo-app:v2 .
+
+Removed old container: docker rm node-container
+
+Ran updated container: docker run -d -p 3000:5000 –name node-container
+demo-app:v2
+
+Container ran successfully.
+
+  -----------------------
+  7. Application Access
+  -----------------------
+
+Open in browser: http://:3000
+
+Ensure EC2 security group allows inbound traffic on port 3000.
+
+  -----------------
+  8. Flow Diagram
+  -----------------
+
+Developer | v Clone Repository (git clone) | v Create Dockerfile | v
+Build Docker Image (docker build) | v Create Container (docker run) | v
+Port Mapping (3000 -> 5000) | v Access Application via Browser
+
+  ------------------
+  9. Key Learnings
+  ------------------
+
+-   Always verify entry file in package.json
+-   Use npm start instead of hardcoding JS file
+-   Use alpine image to reduce image size
+-   Understand container port vs host port mapping
+-   Use docker logs for troubleshooting
+
+  ----------------------
+  End of Documentation
+  ----------------------
